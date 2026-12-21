@@ -13,7 +13,7 @@ docker network inspect factory-agents >/dev/null 2>&1 || docker network create -
 docker network inspect factory-egress >/dev/null 2>&1 || docker network create factory-egress >/dev/null
 docker build -q -t factory-gateway . >/dev/null
 docker rm -f "$NAME" >/dev/null 2>&1 || true
-docker run -d --name "$NAME" --network factory-egress --read-only --cap-drop ALL --security-opt no-new-privileges \
+docker run -d --name "$NAME" --network factory-egress --restart unless-stopped --log-opt max-size=10m --log-opt max-file=3 --read-only --cap-drop ALL --security-opt no-new-privileges \
   -e UPSTREAM_TOKEN="$UPSTREAM_TOKEN" -e UPSTREAM_URL="${UPSTREAM_URL:-https://api.anthropic.com}" factory-gateway >/dev/null
 docker network connect factory-agents "$NAME"
 echo "gateway up: $NAME:8080"
