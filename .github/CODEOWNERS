@@ -1,0 +1,7 @@
+# Changes to CI config, host-run infrastructure and lock files need the owner's review.
+/.github/   @BogdanLinnik
+/infra/     @BogdanLinnik
+*.lock      @BogdanLinnik
+package-lock.json @BogdanLinnik
+pnpm-lock.yaml    @BogdanLinnik
+yarn.lock         @BogdanLinnik
