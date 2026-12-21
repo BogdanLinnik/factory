@@ -1,6 +1,0 @@
-api.anthropic.com
-api.github.com
-github.com
-registry.npmjs.org
-.myshopify.com
-admin.shopify.com

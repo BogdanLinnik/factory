@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # run-agent.sh <role> <prompt>  -- one ephemeral agent run behind the token gateway.
-# Profile: infra/profiles/<role>.env (will move to factory-control). Needs factory-gateway running.
+# Profile: $CONTROL_DIR/profiles/<role>.env (factory-control repo). Needs factory-gateway running.
 set -euo pipefail
 ROLE=${1:?role}; PROMPT=${2:?prompt}
 HERE="$(cd "$(dirname "$0")" && pwd)"
-source "$HERE/profiles/$ROLE.env"
+CONTROL_DIR=${CONTROL_DIR:-$HOME/factory-work/factory-control}
+source "$CONTROL_DIR/profiles/$ROLE.env"
 RUN_ID="$(date +%Y%m%d-%H%M%S)-$ROLE"
 RUN_DIR="$HOME/factory-work/runs/$RUN_ID"; mkdir -p "$RUN_DIR/work"
 SESSION=$("$HERE/gateway/ctl.sh" issue "$ROLE" "$TTL_S" "$MAX_REQUESTS" "$MODELS")

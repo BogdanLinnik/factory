@@ -9,6 +9,6 @@ docker rm -f factory-proxy >/dev/null 2>&1 || true
 docker run -d --name factory-proxy --network factory-egress \
   --read-only --tmpfs /tmp --tmpfs /var/cache/squid --tmpfs /var/log/squid --tmpfs /run \
   --cap-drop ALL --security-opt no-new-privileges \
-  -v "$PWD/allowlists:/etc/squid/allowlists:ro" factory-egress-proxy >/dev/null
+  -v "${CONTROL_DIR:-$HOME/factory-work/factory-control}/allowlists:/etc/squid/allowlists:ro" factory-egress-proxy >/dev/null
 docker network connect factory-agents factory-proxy
 echo "proxy up: factory-proxy:3128 reviewer, :3129 analyst, :3130 builder"
