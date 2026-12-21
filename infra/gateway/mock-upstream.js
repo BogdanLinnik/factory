@@ -1,0 +1,1 @@
+require('http').createServer((q,r)=>{let b='';q.on('data',c=>b+=c);q.on('end',()=>{r.writeHead(200,{'content-type':'application/json'});r.end(JSON.stringify({auth:q.headers.authorization,xkey:q.headers['x-api-key']||null,beta:q.headers['anthropic-beta']||null,path:q.url}))})}).listen(9999);
